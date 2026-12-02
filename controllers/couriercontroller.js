@@ -60,7 +60,7 @@ exports.createCourier = async (req, res) => {
 
 exports.updateCourier = async (req, res) => {
     try {
-        const courierValidating = CourierSchema.safeParse(req.body)
+        const courierValidating = CourierSchema.partial().safeParse(req.body)
         const id = req.params.id
         
         if(!courierValidating.success) {

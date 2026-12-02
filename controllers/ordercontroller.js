@@ -88,7 +88,7 @@ exports.createOrder = async (req, res) => {
 exports.updateOrder = async (req, res) => {
     try {
         const id = req.params.id
-        const orderValidating = OrderSchema.safeParse(req.body)
+        const orderValidating = OrderSchema.partial().safeParse(req.body)
 
         if(!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({
@@ -101,6 +101,16 @@ exports.updateOrder = async (req, res) => {
                 message: "Zod validation failed!"
             })
         }
+
+        if(orderValidating.data.courier) {
+            const courier = await Courier.findById(orderValidating.data.courier)
+           if(!courier) {
+            return res.status(404).json({
+                message: "Courier not found!"
+            })
+           }
+           }
+           
         const order = await Order.findByIdAndUpdate(
             req.params.id,
             orderValidating.data,
