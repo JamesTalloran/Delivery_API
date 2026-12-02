@@ -61,9 +61,7 @@ exports.getOrdersStats = async (req, res) => {
 
 exports.createOrder = async (req, res) => {
     try {
-        console.log("BODY:", req.body)
         const orderValidate = OrderSchema.safeParse(req.body)
-        console.log("VALIDATION:", orderValidating)
 
         if(!orderValidate.success) {
             return res.status(400).json({
